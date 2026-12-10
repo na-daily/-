@@ -1,6 +1,6 @@
 ---
 name: tikita-creator-workflow
-description: Tikita 創作工作流：透過 tikita MCP 構思、寫角、把內容寫進使用者建好的故事草稿。寫的是給 AI 扮演用的 RP 設定，不是資料：作品設定 detailMd 與世界觀、角色卡 character_intro／secret、開場、章節、範例對話、變數、狀態窗、設定集 lorebook、介紹頁 introHtml、公開玩家模板，含一套實作中修正出來的寫法、性格標籤對照、成人向寫法偏好，以及 Tikita 官方規則（字數、發布條件、審查、圖庫）。當使用者提到 Tikita、寫角、角色卡、角色草稿、世界觀、開場白、story_create_draft、作品設定、變數、章節、轉換條件、設定集、狀態窗、範例對話、圖庫、介紹頁、整理草稿、去重、預算、發布、審查、構思世界觀時使用。
+description: Tikita 創作工作流：透過 tikita MCP 構思、寫角、把內容寫進使用者建好的故事草稿。寫的是給 AI 扮演用的 RP 設定，不是資料：作品設定 detailMd 與世界觀、角色卡 character_intro／secret、開場、章節、範例對話、變數、狀態窗、設定集 lorebook、介紹頁 introHtml、公開玩家模板，含一套實作中修正出來的寫法、性格標籤對照、成人向寫法偏好，以及 Tikita 官方規則（字數、發布條件、審查、圖庫）。當使用者提到 Tikita、寫角、角色卡、角色草稿、世界觀、開場白、story_create_draft、作品設定、變數、章節、轉換條件、設定集、狀態窗、範例對話、圖庫、介紹頁、作品介紹、創作者筆記、人設範本、聊天開場、整理草稿、去重、預算、發布、審查、構思世界觀時使用。
 ---
 
 # Tikita 創作工作流
@@ -14,7 +14,7 @@ description: Tikita 創作工作流：透過 tikita MCP 構思、寫角、把內
 ## 第一條：動筆前讀 `references/writing-rules.md`
 寫或改任何會存進草稿的文字之前，先讀 `references/writing-rules.md`，寫完照它的自查對一次，再對這次用到的那一份檔案的自查，對完才交給使用者。那一頁每次都讀，不憑印象。
 
-Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場與範例對話全部會送進模型，讀者是負責扮演角色的 AI，所以寫的是給它演的指示，不是建檔。只有介紹頁與創作者留言是給玩家看的。
+Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場白與範例對話全部會送進模型，讀者是負責扮演角色的 AI，所以寫的是給它演的指示，不是建檔。只有作品介紹與創作者筆記是給玩家看的。
 
 寫的是虛構的 RP 設定。角色的價值觀照作品寫，可以和現實不同，設定與正文照作品要的立場和尺度寫到底，界線只看 Tikita 的內容指南。
 
@@ -22,7 +22,7 @@ Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場�
 1. **連線**：先呼叫 `get_capabilities`，失敗就請使用者在當前工具重新驗證 MCP 連線（OpenCode 用 `/mcps`、Claude Code 用 `/mcp`；Code Mode 環境透過 `execute` 呼叫 `tools.tikita.*`）。連上後讀一次 MCP 的創作指南 `https://mcp.tikita.ai/guides/story-creation.md`，欄位、工具與格式都以它為準。草稿預設由使用者在 Studio 建好，用他給的 short_id、網址或 `story_list_my_stories` 找。
 2. **只問會擋住動筆的事**：題材與一句話企劃、是否成人向、角色的性別、配對、年齡。材料裡有的直接用，一輪最多三題。
 3. **其他的自己先定**，寫進初稿；看到邏輯漏洞、重複的機制、互相矛盾的設定就明講並給替代方案。
-4. **寫**：讀下表對應的檔案動筆，寫完自查，整塊初稿給使用者看一次，同意後推上去。使用者說「交給你」時，先確認範圍（全部、角色卡、作品設定、變數、面板、介紹頁），範圍內做完再回報，範圍外不動。
+4. **寫**：讀下表對應的檔案動筆，寫完自查，整塊初稿給使用者看一次，同意後推上去。使用者說「交給你」時，先確認範圍（全部、角色卡、作品設定、變數、面板、作品介紹），範圍內做完再回報，範圍外不動。
 5. **推送**：改之前先重讀最新版，只推有改的欄位，推完讀回那一欄核對。
 6. **回報**：改了什麼、哪幾處是我先定的、剩餘字數，並提醒草稿要在 Studio 存檔才生效、要開新聊天室測。請使用者開聊測試時，先提醒換成最便宜的模型。
 
@@ -30,7 +30,7 @@ Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場�
 
 ## 使用者只是問怎麼寫時
 使用者問某個欄位怎麼寫、某個功能怎麼用，還沒有要動草稿時：
-1. 用「用詞」表把他說的欄位對到這裡的叫法，他多半用 Studio 畫面上的名稱來問。
+1. 他說的欄位名稱在這份 skill 找不到時，用「用詞」表對到這裡的叫法。
 2. 照「依任務讀哪份」讀那一頁，回答規則加一個例子，並說明哪些是官方規則、哪些是實測、哪些是這套工作流的做法。
 3. 這份 skill 沒寫到的，照實說沒寫到，不自己補成規則。
 4. 不連線、不讀也不改草稿，等他接著要動手時才照「流程」做。
@@ -49,36 +49,36 @@ Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場�
 | 內容 | 放哪 |
 |---|---|
 | 世界、敘事指示、所有角色共用的規則、反覆用的流程（濃縮後）、一句變數更新總則，只寫整場遊戲都成立的事 | 作品設定 |
-| 開局：只在一開始成立的處境、資源、難度 | 開局章節的私設；沒有章節時，情境交給開場、數值交給變數預設值 |
-| 基本資訊、職業、身形、穿著、第一印象、與 {{user}} 初遇時的關係 | 公開卡 |
-| 他平常在做什麼、對 {{user}} 的態度、說話風格、他知道與不說的事、經歷 | 角色 `secret` |
+| 開局：只在一開始成立的處境、資源、難度 | 開局章節的非公開設定；沒有章節時，情境交給開場白、數值交給變數預設值 |
+| 基本資訊、職業、身形、穿著、第一印象、與 {{user}} 初遇時的關係 | 公開資訊 |
+| 他平常在做什麼、對 {{user}} 的態度、說話風格、他知道與不說的事、經歷 | 角色的非公開資訊 |
 | 只在某一段才需要的：故事節點、之後才揭開的內容、一次性事件 | 章節 |
 | 對話中會變、之後要回頭查的值 | 變數 |
 | 偶爾才用到、靠關鍵字帶進來的內容：沒有角色卡的人、地點、物品與來歷、小設定、過去的事件、特定場面的規則、指令 | 設定集 |
-| 聲口與格式的示範 | 開場；範例對話在使用者明說要時才寫 |
-| 給玩家看的氣氛與玩法 | 介紹頁、創作者留言 |
+| 聲口與格式的示範 | 開場白；範例對話在使用者明說要時才寫 |
+| 給玩家看的氣氛與玩法 | 作品介紹、創作者筆記 |
 
 ## 用詞
-這份 skill 和給使用者的回報都用左邊的詞。右邊是 Studio 繁體中文畫面上的名稱（2026-12-10 看的）與 MCP 的欄位，使用者用右邊的詞來問時，對到左邊再查。
-| 這裡的叫法 | 指的是 | Studio 畫面上的名稱／欄位 |
+這份 skill 和給使用者的回報都用左邊的詞，也就是 Studio 繁體中文畫面上的名稱（2026-12-10 看的）。右邊是 MCP 的欄位和以前的叫法，使用者用右邊的詞來問時，對到左邊再查。
+| 這裡的叫法 | 指的是 | MCP 欄位／以前的叫法 |
 |---|---|---|
-| 作品設定 | 每一則都送進模型的整體設定 | 作品設定、`detailMd` |
+| 作品設定 | 每一則都送進模型的整體設定 | `detailMd` |
 | 敘事指示 | 作品設定裡要模型每一則照做的寫法，放在「運作與敘事」 | 無 |
-| 正文 | 自己動筆寫的場景文字：開場、章節內文 | 無 |
-| 公開卡／角色 `secret` | 角色的公開／不公開欄位 | 公開資訊 `character_intro`／非公開資訊 `secret` |
-| 章節內文／章節私設 | 章節裡玩家看得到的欄位／不公開的欄位 | 章節內容 `body_md`／非公開設定 `secret` |
-| 切換條件 | 什麼時候換到這一章 | 轉換條件、`transition_condition` |
-| 章節提示 | 給玩家看的一行提示 | 章節提示、`unlock_hint` |
-| 依序進行／自由移動 | 章節的進行模式 | 依序進行／自由切換、`episodeMode` |
-| 開場 | 聊天室的第一則 | 開場白、`openings` |
-| 起手式 | 開場底下給玩家點的選項 | 聊天開場、`chatStarters` |
-| 玩家模板 | 建議玩家選用的身分 | 人設範本、`templatePersonas` |
-| 變數的說明／範圍說明 | 變數怎麼更新／各區間代表什麼 | 變數說明／變數範圍設定 |
-| 狀態面板 | 顯示變數的面板 | 變數設計（預設／HTML）、`variableViewHtml` |
-| 設定集／設定集庫 | 作品套用的條目／帳號裡存條目的地方 | 設定集、設定集管理、`lorebook` |
-| 圖庫 | 作品用的圖片與分組 | 圖片素材、圖片群組 |
-| 介紹頁 | 給玩家看的作品介紹 | 作品介紹（MD／HTML）、`introMd`／`introHtml` |
-| 創作者留言 | 給玩家看的補充說明 | 創作者筆記、`creatorNotes` |
+| 正文 | 自己動筆寫的場景文字：開場白、章節內容 | 無 |
+| 公開資訊／非公開資訊 | 角色的公開／不公開欄位 | `character_intro`／角色的 `secret`；公開卡／角色私設 |
+| 章節內容／非公開設定 | 章節裡玩家看得到的欄位／不公開的欄位 | `body_md`／章節的 `secret`；章節內文／章節私設 |
+| 轉換條件 | 什麼時候換到這一章 | `transition_condition`；切換條件 |
+| 章節提示 | 給玩家看的一行提示 | `unlock_hint` |
+| 依序進行／自由切換 | 章節的進行模式 | `episodeMode`；自由移動 |
+| 開場白 | 聊天室的第一則 | `openings`；開場 |
+| 聊天開場 | 開場白底下給玩家點的選項 | `chatStarters`；起手式 |
+| 人設範本 | 建議玩家選用的身分 | `templatePersonas`；玩家模板 |
+| 變數說明／變數範圍設定 | 變數怎麼更新／各區間代表什麼 | `description`／`range_description`；範圍說明 |
+| 狀態面板 | 顯示變數的面板，Studio 的設定叫「變數設計」 | `variableViewHtml` |
+| 設定集／設定集庫 | 作品套用的條目／帳號裡存條目的地方 | `lorebook`；Studio 的按鈕叫「設定集管理」 |
+| 圖庫 | 作品用的圖片與分組 | Studio 裡是「圖片素材」「圖片群組」 |
+| 作品介紹 | 給玩家看的介紹 | `introMd`／`introHtml`；介紹頁 |
+| 創作者筆記 | 給玩家看的補充說明 | `creatorNotes`；創作者留言 |
 | `{{user}}` | 玩家 | 替換符號 |
 | `{{char}}` | 全部的角色卡；`{{charN}}`、`{{char1}}` 才是第 N 張 | 替換符號 |
 
@@ -87,16 +87,16 @@ Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場�
 | 任務 | 讀 |
 |---|---|
 | **敘事指示**（作品設定的「運作與敘事」與親密時的描寫） | `references/style.md` |
-| **正文**（開場與章節裡的場景） | `references/prose.md` |
-| **開場** | `references/prose.md` ＋ `references/openings-and-public.md`；有章節時加 `references/episodes.md` |
+| **正文**（開場白與章節裡的場景） | `references/prose.md` |
+| **開場白** | `references/prose.md` ＋ `references/openings-and-public.md`；有章節時加 `references/episodes.md` |
 | **角色卡** | `references/character-cards.md`；用標籤描述性格、或要陰暗的底色時加 `references/personality-tags.md`；成人向的慾望加 `references/desire.md` 和 `references/safety-and-rating.md` 的「分級與區域」「絕對禁止」 |
 | **世界觀、作品設定、設定集** | `references/world-and-lore.md` |
 | **變數** | `references/variables.md`；做狀態面板時加 `references/panel.md` ＋ `references/visual-styles.md` |
 | **章節** | `references/episodes.md` |
 | **開放世界** | `references/world-and-lore.md` ＋ `references/open-world.md` ＋ `references/episodes.md` ＋ `references/variables.md` |
 | **模擬器類作品** | `references/simulator.md` ＋ `references/variables.md` |
-| **公開區**（起手式、範例對話、玩家模板、標題標語） | `references/openings-and-public.md` ＋ `references/safety-and-rating.md` 的「公開區」 |
-| **介紹頁** | `references/intro-page.md` ＋ `references/safety-and-rating.md` 的「公開區」；做成 HTML 時加 `references/visual-styles.md` |
+| **公開區**（聊天開場、範例對話、人設範本、標題標語） | `references/openings-and-public.md` ＋ `references/safety-and-rating.md` 的「公開區」 |
+| **作品介紹** | `references/intro-page.md` ＋ `references/safety-and-rating.md` 的「公開區」；做成 HTML 時加 `references/visual-styles.md` |
 | **視覺風格**（能做成什麼樣子、換風格） | `references/visual-styles.md` |
 | **平台規範**（上限、發布、公開、`world`） | `references/platform.md` |
 | **工具與圖庫**（MCP 說明沒寫的坑、圖庫） | `references/tools.md`；圖片尺度加 `references/safety-and-rating.md` 的「圖片」 |

@@ -1,5 +1,5 @@
-# 視覺風格：介紹頁與狀態面板
-> 這套工作流的做法，非官方，整理自實際發布過的介紹頁與面板。MCP 指南列的是保守的安全屬性；這裡用到的 `transform`、`box-shadow`、`text-shadow`、`position`、`clip-path`、`object-fit`、各種漸層，在已發布的介紹頁和面板裡都正常顯示。
+# 視覺風格：作品介紹與狀態面板
+> 這套工作流的做法，非官方，整理自實際發布過的作品介紹與面板。MCP 指南列的是保守的安全屬性；這裡用到的 `transform`、`box-shadow`、`text-shadow`、`position`、`clip-path`、`object-fit`、各種漸層，在已發布的作品介紹和面板裡都正常顯示。
 
 ## 怎麼用
 使用者沒指定風格時，從下面挑幾個符合作品基調的風格，每個用一句話說它長什麼樣，讓他選；他指定了風格、或給了參考圖與別人的原始碼時，照他的做。
@@ -9,7 +9,7 @@
 
 **像在互動**
 - 展開收合（`details`）：規則與須知折起來；劇透開關，點了才看到；抽牌，`summary` 做牌堆、展開在下面出現抽到的牌（`summary` 展開後還在原處，所以做不出牌背翻成牌面）；選擇題，每個選項一個 `details`，打開看結果；`details` 套 `details` 做分支。加 `open` 屬性就預設展開。
-- 左右滑動：`overflow-x:auto` 加 `scroll-snap-type:x mandatory`，做分頁、角色卡輪播、相簿。介紹頁和面板都可以。
+- 左右滑動：`overflow-x:auto` 加 `scroll-snap-type:x mandatory`，做分頁、角色卡輪播、相簿。作品介紹和面板都可以。
 - 內層捲動：長的清單、日誌、對話紀錄放進固定高度加 `overflow-y:auto` 的框，在框裡自己捲。
 - 頁內跳轉：`<a href="#區塊id">` 配上區塊的 `id`，做目錄或「回到頂端」。
 
@@ -20,7 +20,7 @@
 
 **會動的東西**
 - `transition` 可以用：寫在 inline style 裡，樣式的值改變時會漸變過去。面板裡跟著變數改的寬度、透明度、顏色加上 `transition:width .6s ease` 這類寫法，數值一變就有過場，例如好感條慢慢拉長。
-- 一直循環的動畫（`@keyframes`）和滑鼠移上去才變的效果（`:hover`）都要寫在 `<style>` 裡，所以做不到；要一直動的話用會動的圖：動態的 WebP 或 GIF 傳進圖庫，用 `img` 放，介紹頁和面板都會動。
+- 一直循環的動畫（`@keyframes`）和滑鼠移上去才變的效果（`:hover`）都要寫在 `<style>` 裡，所以做不到；要一直動的話用會動的圖：動態的 WebP 或 GIF 傳進圖庫，用 `img` 放，作品介紹和面板都會動。
 - 影片放不了：圖庫不收影片，面板的 `video` 填外部網址也不會播，要會動一律用動態圖片。動態圖片傳進圖庫的格式是 WebP 或 GIF，單檔 10MB 內。
 - 閃爍的游標、霓虹燈這類效果寫成靜態的樣子：游標是一個「▌」字元，霓虹是固定的光暈。
 
@@ -29,7 +29,7 @@
 - 陰影、旋轉、裁切形狀：`box-shadow`、`text-shadow`、`transform:rotate()`、`clip-path`、`border-radius`。
 - 疊圖：圖用 `position:absolute` 鋪在區塊底下、調低 `opacity`，上面的字加 `text-shadow`；圖用 `object-fit:cover` 和 `object-position` 裁成需要的比例。
 - 濾鏡：`filter:grayscale()`、`sepia()`、`blur()` 做褪色的舊照片或模糊的背景。
-- 圖案：介紹頁和面板都放不了 `<svg>`。精緻的花紋邊框、徽章先做成 SVG，再轉成透明背景的 PNG 傳進圖庫，用 `img` 放；簡單的圖形用漸層、CSS 三角形與 Unicode 符號（❦ ✦ ⚜ ❀ ✧ ☾ ★☆）做。
+- 圖案：作品介紹和面板都放不了 `<svg>`。精緻的花紋邊框、徽章先做成 SVG，再轉成透明背景的 PNG 傳進圖庫，用 `img` 放；簡單的圖形用漸層、CSS 三角形與 Unicode 符號（❦ ✦ ⚜ ❀ ✧ ☾ ★☆）做。
 - 裝飾一律用實際的 `span`、`div`，因為 `::before` 這類偽元素要寫在 `<style>` 裡。
 - 字體：寫成字體堆疊，最後接一個通用字族（`sans-serif`、`serif`、`monospace`），裝置沒有那個字就往下退。
 - 直排：`writing-mode:vertical-rl`，適合短標題。
@@ -107,7 +107,7 @@
 - 拍立得：`background:#fff;padding:5px 5px 18px;box-shadow:0 2px 5px rgba(0,0,0,.25);transform:rotate(-1.5deg)`，圖用 `object-fit:cover` 裁成固定高度，下緣寫一行小字說明。
 - 爆炸貼紙：`position:absolute` 的圓，`border:3px dashed;transform:rotate(12deg)`，裡面用 `display:flex;align-items:center;justify-content:center` 置中兩三行字。
 - 螢光筆：`background:linear-gradient(transparent 60%,#ffe27a 60%)`；波浪底線：`text-decoration:underline wavy #ff8a70;text-underline-offset:8px`。
-- 塗黑：`<span style="background:#1d2238;color:#1d2238">████████</span>`，只是裝飾，真的要藏的內容本來就不放進介紹頁。
+- 塗黑：`<span style="background:#1d2238;color:#1d2238">████████</span>`，只是裝飾，真的要藏的內容本來就不放進作品介紹。
 - 劃掉重寫：`<s style="opacity:.6">原本的字</s>` 後面接改過的字。
 - 狀態燈：`display:inline-block;width:6px;height:6px;border-radius:50%;background:#6fa886`，綠、黃、紅、灰各代表一種身分或狀態。
 - CSS 三角形（貓耳、箭頭）：`width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:24px solid #fff`。

@@ -32,7 +32,7 @@
 - 最外層 `height:300px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden`。
 - 最上面一列固定不動（`flex:none`），放時間、地點這類每則都會變的場景變數，用固定高度加 `white-space:pre;overflow:hidden` 限在兩行內。
 - 中間是滑動區：`flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none`。每一頁 `flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;overflow-y:auto;scrollbar-width:none`，內容在頁裡自己往下捲。
-- 一頁一個主題：{{user}} 自己、每個角色各一頁、名冊、指令表。捲軸藏起來了，所以每頁的標題列標上頁碼（◆◇◇◇ 或 02 / 06），玩家才知道還能滑；介紹頁或創作者留言也寫一句「狀態面板可以左右滑」。
+- 一頁一個主題：{{user}} 自己、每個角色各一頁、名冊、指令表。捲軸藏起來了，所以每頁的標題列標上頁碼（◆◇◇◇ 或 02 / 06），玩家才知道還能滑；作品介紹或創作者筆記也寫一句「狀態面板可以左右滑」。
 - 最下面可以再固定一行作品標語或提示。
 
 **流內展開的圖示格子**：適合項目多、每項內容短的面板。點圖示時內容在圖示列下方展開，再點一次收起，展開的內容在流內，不是浮層。
