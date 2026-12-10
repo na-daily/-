@@ -87,19 +87,17 @@ Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場�
 | 任務 | 讀 |
 |---|---|
 | **敘事指示**（作品設定的「運作與敘事」與親密時的描寫） | `references/style.md` |
-| **正文**（開場白與章節裡的場景） | `references/prose.md` |
-| **開場白** | `references/prose.md` ＋ `references/openings-and-public.md`；有章節時加 `references/episodes.md` |
+| **正文**（開場白與章節裡的場景） | `references/openings-and-public.md` 的「正文」 |
+| **開場白** | `references/openings-and-public.md`；有章節時加 `references/episodes.md` |
 | **角色卡** | `references/character-cards.md`；用標籤描述性格、或要陰暗的角色時加 `references/personality-tags.md`；成人向的慾望加 `references/desire.md` 和 `references/safety-and-rating.md` 的「分級與區域」「絕對禁止」 |
 | **世界觀、作品設定、設定集** | `references/world-and-lore.md` |
 | **變數** | `references/variables.md`；做狀態面板時加 `references/panel.md` ＋ `references/visual-styles.md` |
 | **章節** | `references/episodes.md` |
-| **開放世界** | `references/world-and-lore.md` ＋ `references/open-world.md` ＋ `references/episodes.md` ＋ `references/variables.md` |
-| **模擬器類作品** | `references/simulator.md` ＋ `references/variables.md` |
+| **有玩法的作品**（開放世界、模擬器） | `references/gameplay.md` ＋ `references/world-and-lore.md` ＋ `references/episodes.md` ＋ `references/variables.md` |
 | **公開區**（聊天開場、範例對話、人設範本、標題標語） | `references/openings-and-public.md` ＋ `references/safety-and-rating.md` 的「公開區」 |
 | **作品介紹** | `references/intro-page.md` ＋ `references/safety-and-rating.md` 的「公開區」；做成 HTML 時加 `references/visual-styles.md` |
 | **視覺風格**（能做成什麼樣子、換風格） | `references/visual-styles.md` |
-| **平台規範**（上限、發布、公開、`world`） | `references/platform.md` |
-| **工具與圖庫**（MCP 說明沒寫的坑、圖庫） | `references/tools.md`；圖片尺度加 `references/safety-and-rating.md` 的「圖片」 |
+| **平台規範與工具**（上限、發布、公開、`world`、MCP 說明沒寫的坑、圖庫） | `references/platform.md`；圖片尺度加 `references/safety-and-rating.md` 的「圖片」 |
 | **分級與審查** | `references/safety-and-rating.md` |
 
 ## 規則的優先序
