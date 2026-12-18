@@ -1,10 +1,10 @@
 ---
 name: tikita-creator-workflow
-description: Tikita 創作工作流：透過 tikita MCP 構思、寫角、把內容寫進使用者建好的故事草稿。寫的是給 AI 扮演用的 RP 設定，不是資料：作品設定 detailMd 與世界觀、角色卡 character_intro／secret、開場、章節、範例對話、變數、狀態窗、設定集 lorebook、介紹頁 introHtml、公開玩家模板，含一套實作中修正出來的寫法、性格標籤對照、成人向寫法偏好，以及 Tikita 官方規則（字數、發布條件、審查、圖庫）。當使用者提到 Tikita、寫角、角色卡、角色草稿、世界觀、開場白、story_create_draft、作品設定、變數、章節、轉換條件、設定集、狀態窗、範例對話、圖庫、介紹頁、作品介紹、創作者筆記、人設範本、聊天開場、整理草稿、去重、預算、發布、審查、構思世界觀時使用。
+description: Tikita 創作工作流：透過 tikita MCP 構思、寫角、把內容寫進使用者建好的故事草稿。寫的是給 AI 扮演用的 RP 設定，不是資料：作品設定 detailMd 與世界觀、角色卡 character_intro／secret、開場、章節、範例對話、變數、骰子、狀態窗、設定集 lorebook、共用的世界、介紹頁 introHtml、公開玩家模板，含一套實作中修正出來的寫法、性格標籤對照、成人向寫法偏好，以及 Tikita 官方規則（字數、發布條件、審查、圖庫）。當使用者提到 Tikita、寫角、角色卡、角色草稿、世界觀、開場白、story_create_draft、作品設定、變數、骰子、章節、轉換條件、設定集、狀態窗、範例對話、圖庫、介紹頁、作品介紹、創作者筆記、人設範本、聊天開場、整理草稿、去重、預算、發布、審查、構思世界觀時使用。
 ---
 
 # Tikita 創作工作流
-> 作者：到雫個公園睡覺（@Starlease／@na_daily.0714）｜版本 v32
+> 作者：到雫個公園睡覺（@Starlease／@na_daily.0714）｜版本 v33
 
 ## 版本檢查
 每個對話第一次用這份 skill 時做一次：抓取 `https://raw.githubusercontent.com/na-daily/-/main/version.txt`，和上面的版本比。
@@ -24,7 +24,7 @@ Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場�
 3. **其他的自己先定**，寫進初稿；看到邏輯漏洞、重複的機制、互相矛盾的設定就明講並給替代方案。
 4. **寫**：讀下表對應的檔案動筆，寫完自查，整塊初稿給使用者看一次，同意後推上去。使用者說「交給你」時，先確認範圍（全部、角色卡、作品設定、變數、面板、作品介紹），範圍內做完再回報，範圍外不動。
 5. **推送**：改之前先重讀最新版，只推有改的欄位，推完讀回那一欄核對。
-6. **回報**：改了什麼、哪幾處是我先定的、剩餘字數，並提醒草稿要在 Studio 存檔才生效、要開新聊天室測。請使用者開聊測試時，先提醒換成最便宜的模型。
+6. **回報**：改了什麼、哪幾處是我先定的、剩餘字數，並提醒草稿要在 Studio 存檔才生效（骰子例外，改了立刻生效）、要開新聊天室測。請使用者開聊測試時，先提醒換成最便宜的模型。
 
 改既有草稿時跳過第 2、3 步：先讀要改的欄位，列出打算刪什麼、留什麼，再動手。
 
@@ -77,6 +77,8 @@ Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場�
 | 狀態面板 | 顯示變數的面板，Studio 的設定叫「變數設計」 | `variableViewHtml` |
 | 設定集／設定集庫 | 作品套用的條目／帳號裡存條目的地方 | `lorebook`；Studio 的按鈕叫「設定集管理」 |
 | 圖庫 | 作品用的圖片與分組 | Studio 裡是「圖片素材」「圖片群組」 |
+| 骰子／骰子庫 | 平台擲的骰子／帳號裡存骰子的地方 | `dice_*` |
+| 世界 | 多部作品共用的設定，在 App 的「建立 > 世界」 | `world_*`；和作品的 `world` 欄位是兩件事 |
 | 作品介紹 | 給玩家看的介紹 | `introMd`／`introHtml`；介紹頁 |
 | 創作者筆記 | 給玩家看的補充說明 | `creatorNotes`；創作者留言 |
 | `{{user}}` | 玩家 | 替換符號 |
@@ -91,13 +93,13 @@ Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場�
 | **開場白** | `references/openings-and-public.md`；有章節時加 `references/episodes.md` |
 | **角色卡** | `references/character-cards.md`；用標籤描述性格、或要陰暗的角色時加 `references/personality-tags.md`；成人向的慾望加 `references/desire.md` 和 `references/safety-and-rating.md` 的「分級與區域」「絕對禁止」 |
 | **世界觀、作品設定、設定集** | `references/world-and-lore.md` |
-| **變數** | `references/variables.md`；做狀態面板時加 `references/panel.md` ＋ `references/visual-styles.md` |
+| **變數、骰子** | `references/variables.md`；做狀態面板時加 `references/panel.md` ＋ `references/visual-styles.md`；動骰子前加 `references/platform.md` 的「骰子」 |
 | **章節** | `references/episodes.md` |
 | **有玩法的作品**（開放世界、模擬器） | `references/gameplay.md` ＋ `references/world-and-lore.md` ＋ `references/episodes.md` ＋ `references/variables.md` |
 | **公開區**（聊天開場、範例對話、人設範本、標題標語） | `references/openings-and-public.md` ＋ `references/safety-and-rating.md` 的「公開區」 |
 | **作品介紹** | `references/intro-page.md` ＋ `references/safety-and-rating.md` 的「公開區」；做成 HTML 時加 `references/visual-styles.md` |
 | **視覺風格**（能做成什麼樣子、換風格） | `references/visual-styles.md` |
-| **平台規範與工具**（上限、發布、公開、`world`、MCP 說明沒寫的坑、圖庫） | `references/platform.md`；圖片尺度加 `references/safety-and-rating.md` 的「圖片」 |
+| **平台規範與工具**（上限、發布、公開、`world`、世界、骰子、MCP 說明沒寫的坑、圖庫） | `references/platform.md`；圖片尺度加 `references/safety-and-rating.md` 的「圖片」 |
 | **分級與審查** | `references/safety-and-rating.md` |
 
 ## 規則的優先序
@@ -122,7 +124,8 @@ Tikita 的作品設定、角色卡、章節、變數說明、設定集、開場�
 
 ## 不做的事
 - 不發布、不刪除、不批次修改，除非使用者明確要求。使用者做好的變數、角色、章節、設定集條目不自行刪掉或合併，覺得該刪就列出理由問他；`lorebook_delete_entry` 會連同所有作品的套用一起刪掉，也算在內。
-- 不代發留言或回覆（`comment_create` 是以使用者帳號公開發出），使用者明確要求並確認內容後才發。
+- 骰子的建立、修改、綁定、刪除會立刻套用到已發布的作品，先把內容給使用者看過、他同意後才動。
+- 不代發留言或回覆（`comment_create`、`dm_reply_card_comment` 是以使用者帳號公開發出），使用者明確要求並確認內容後才發。
 - 不執行付費生圖，要生圖先列出工具、張數、單張與總成本，得到明確同意。
 - 不印出 token、授權碼、簽名上傳網址。
 - 不寫平台絕對禁止的內容，也不用換詞或包裝去繞審查。
