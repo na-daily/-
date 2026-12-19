@@ -102,7 +102,7 @@ description: Tikita 創作工作流：透過 tikita MCP 構思、寫角、把內
 同一列的全部讀完再動筆。要查字數或超限時，另外讀 `areas.md` 的「上限與 30,000 字」。
 | 任務 | `areas.md` 的節 | 寫法頁 |
 |---|---|---|
-| **敘事指示**（作品設定的「運作與敘事」與親密時的描寫） | 作品設定 | `references/style.md` |
+| **敘事指示**（作品設定的「運作與敘事」） | 作品設定 | `references/style.md` |
 | **正文、開場白、公開區**（聊天開場、範例對話、標題標語） | 開場白、公開區的其他欄位 | `references/openings-and-public.md`；公開區加 `references/safety-and-rating.md` 的「公開區」 |
 | **角色卡** | 角色卡 | `references/character-cards.md`；用標籤描述性格、或要陰暗的角色時加 `references/personality-tags.md`；成人向的慾望加 `references/desire.md` 和 `references/safety-and-rating.md` 的「分級與區域」「絕對禁止」 |
 | **世界觀、作品設定、設定集** | 作品設定、設定集、`world` 欄位與世界 | `references/world-and-lore.md` |
