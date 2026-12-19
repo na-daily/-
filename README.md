@@ -61,7 +61,8 @@ Tikita 創作工作流 skill。
 ## 檔案
 內容在 [`tikita-creator-workflow/`](tikita-creator-workflow) 資料夾：
 - `SKILL.md`：兩種工作（整理、從零寫）的流程、依任務讀哪幾份
-- `references/areas.md`：區域圖，每一區放什麼、怎麼運作、上限與實測的坑
+- `references/areas.md`：區域圖，每一區放哪、上限與實測的坑
+- `references/beginner.md`：新手說明，每一區是什麼、常拿來放什麼
 - `references/writing-rules.md`：每次動筆都要讀的規則
 - `references/` 其他檔案：各區的寫法，用得到才讀：角色卡、性格標籤、成人向的慾望、敘事指示、世界觀與設定集、變數與骰子、狀態面板、視覺風格、有玩法的作品（開放世界與模擬器）、正文與開場白與公開區、作品介紹、平台的發布與工具、分級與審查
 
