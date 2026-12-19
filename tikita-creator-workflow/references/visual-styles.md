@@ -7,24 +7,24 @@
 ## 能做到的事
 沒有 `<style>` 也沒有 `<script>`，畫面全靠 inline style、`details`、捲動與面板的模板語法。下面每一項都在 Tikita 上試過。
 
-**像在互動**
+### 像在互動
 - 展開收合（`details`）：規則與須知折起來；劇透開關，點了才看到；抽牌，`summary` 做牌堆、展開在下面出現抽到的牌（`summary` 展開後還在原處，所以做不出牌背翻成牌面）；選擇題，每個選項一個 `details`，打開看結果；`details` 套 `details` 做分支。加 `open` 屬性就預設展開。
 - 左右滑動：`overflow-x:auto` 加 `scroll-snap-type:x mandatory`，做分頁、角色卡輪播、相簿。作品介紹和面板都可以。
 - 內層捲動：長的清單、日誌、對話紀錄放進固定高度加 `overflow-y:auto` 的框，在框裡自己捲。
 - 頁內跳轉：`<a href="#區塊id">` 配上區塊的 `id`，做目錄或「回到頂端」。
 
-**會變的畫面（只有面板）**
+### 會變的畫面（只有面板）
 - 依變數換字：`{{#range}}` 和比較條件包住不同的文字，好感、時段、狀態一變，顯示的稱號或心境就跟著換。
 - 依變數換樣子：條件包住不同的 `img`、不同顏色的 `span`，或把 `{{變數名:numeric}}` 填進 `width`、`opacity`，做出換表情的頭像、隨時段換的底色、會長會縮的量表。
 - 依數字排圖示：`{{repeat}}`、`{{gauge}}`、`{{icon}}` 排出愛心、方塊、星等。
 
-**會動的東西**
+### 會動的東西
 - `transition` 可以用：寫在 inline style 裡，樣式的值改變時會漸變過去。面板裡跟著變數改的寬度、透明度、顏色加上 `transition:width .6s ease` 這類寫法，數值一變就有過場，例如好感條慢慢拉長。
 - 一直循環的動畫（`@keyframes`）和滑鼠移上去才變的效果（`:hover`）都要寫在 `<style>` 裡，所以做不到；要一直動的話用會動的圖：動態的 WebP 或 GIF 傳進圖庫，用 `img` 放，作品介紹和面板都會動。
 - 影片放不了：圖庫不收影片，面板的 `video` 填外部網址也不會播，要會動一律用動態圖片。動態圖片傳進圖庫的格式是 WebP 或 GIF，單檔 10MB 內。
 - 閃爍的游標、霓虹燈這類效果寫成靜態的樣子：游標是一個「▌」字元，霓虹是固定的光暈。
 
-**畫面的樣子**
+### 畫面的樣子
 - 漸層疊出底紋：面板的 style 不能用 `url()`，紙紋、格線、掃描線、木紋、放射光都用 `linear-gradient`、`radial-gradient`、`repeating-conic-gradient` 疊。
 - 陰影、旋轉、裁切形狀：`box-shadow`、`text-shadow`、`transform:rotate()`、`clip-path`、`border-radius`。
 - 疊圖：圖用 `position:absolute` 鋪在區塊底下、調低 `opacity`，上面的字加 `text-shadow`；圖用 `object-fit:cover` 和 `object-position` 裁成需要的比例。
@@ -38,7 +38,7 @@
 ## 風格一覽
 內建類別只用在狀態面板，依名稱對應，實際的樣子以預覽為準；沒有對應的就從自訂面板開始疊。
 
-**紙與手作**
+### 紙與手作
 | 風格 | 適合的基調 | 可以做成 | 構成 | 面板可先套 |
 |---|---|---|---|---|
 | 可愛拼貼 | 陽光、日常、戀愛喜劇 | 筆記、合約、便條 | 圓點底、膠帶、便利貼、螢光筆底線、顏文字、大圓角 | `vv-ribbon` |
@@ -49,7 +49,7 @@
 | 信箋羊皮紙 | 奇幻、宮廷、宗教 | 書信、詔令 | 米黃漸層底、雙線金邊、置中標題、圓形蠟封 | `vv-rpg` |
 | 和紙古風 | 和風、中式古風、大正浪漫 | 卷軸、帖子 | 素色底、朱紅印章、直排標題、細線框 | — |
 
-**螢幕與介面**
+### 螢幕與介面
 | 風格 | 適合的基調 | 可以做成 | 構成 | 面板可先套 |
 |---|---|---|---|---|
 | 科技 HUD | 科幻、機甲、特務 | 任務簡報 | 深底、細線、四角角框、等寬字的數據列、單一亮色 | `vv-scifi` |
@@ -59,7 +59,7 @@
 | 遊戲選單 | RPG、冒險、異世界 | 角色建立畫面 | 深藍底白框、HP／MP 量表、裝備格、▶ 游標 | `vv-rpg` |
 | 戀愛遊戲 | 戀愛、攻略、多人選擇 | 攻略對象選擇畫面 | 半透明對話框、名牌、好感愛心 | `vv-dating` |
 
-**光與暗**
+### 光與暗
 | 風格 | 適合的基調 | 可以做成 | 構成 | 面板可先套 |
 |---|---|---|---|---|
 | 霓虹賽博 | 都市夜、賽博、地下世界 | 直播申請、夜店傳單 | 深底、霓虹雙色、發光邊框、斜切角、ON AIR 標籤 | `vv-neon` |
@@ -67,7 +67,7 @@
 | 夢核 Y2K | 夢境、怪誕可愛、虛擬世界 | 個人網頁 | 粉藍紫漸層、星星符號、果凍感的大圓角、低飽和 | `vv-crystal` |
 | 明亮的反烏托邦 | 管控、偽善、宗教國家 | 宣傳手冊 | 鮮黃或純白的底、放射光、整齊的笑臉符號、紅色警示框 | — |
 
-**質樸與文件**
+### 質樸與文件
 | 風格 | 適合的基調 | 可以做成 | 構成 | 面板可先套 |
 |---|---|---|---|---|
 | 像素 | 農場、懷舊遊戲 | 遊戲標題畫面 | 方角、粗實線邊框、錯位的實心陰影、格子底 | `vv-pixel` |
@@ -78,7 +78,7 @@
 ## 構成元件的寫法
 顏色換成作品的配色。面板裡的文字與底色照面板的顏色規則寫，下面寫死的顏色只用在裝飾。
 
-**底紋**
+### 底紋
 - 圓點：`background:radial-gradient(circle at 12px 12px,#ffd9c7 3px,transparent 4px) 0 0/28px 28px,#ffeadd`。
 - 橫線紙：`background:repeating-linear-gradient(transparent 0 27px,rgba(110,140,190,.35) 27px 28px);line-height:28px`。行高和線距一樣，字才會落在線上。
 - 格子：`background:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px) 0 0/16px 16px`。
@@ -89,7 +89,7 @@
 - 牛皮紙：`background:linear-gradient(135deg,#e8d3a9,#d9bf8c 60%,#cfb07a)`；羊皮紙在前面再疊一層 `radial-gradient(ellipse at center,transparent 55%,rgba(90,60,20,.25))` 做暗角。
 - 霓虹夜：兩團對角的 `radial-gradient(ellipse 90% 60% at 100% 0,rgba(255,43,214,.32),transparent)` 加青色的另一團，疊在深紫底上。
 
-**邊框**
+### 邊框
 - 雙線框（信箋、報紙、印章）：`border:3px double #8a6d3b`。
 - 像素框：`border:3px solid #3b2a1a;border-radius:0;box-shadow:4px 4px 0 #3b2a1a`。
 - 厚底卡片（可愛風）：`border-radius:22px;box-shadow:0 5px 0 #ffcdb8`，不加模糊的實心陰影。
@@ -99,7 +99,7 @@
 - HUD 角框：外層 `position:relative`，四個角各放一個 `position:absolute;width:10px;height:10px` 的 span，左上角寫 `top:0;left:0;border-top:2px solid;border-left:2px solid`，其他三角照方向換。
 - 斜切角：`clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))`；屋頂、牌匾用 `clip-path:polygon(50% 0,100% 18px,100% 100%,0 100%,0 18px)`。
 
-**裝飾件**
+### 裝飾件
 - 印章：`display:inline-block;border:2px solid #c0392b;color:#c0392b;padding:2px 10px;border-radius:4px;font-weight:bold;letter-spacing:.2em;transform:rotate(-8deg);opacity:.85`；圓章改成固定寬高加 `border-radius:50%`，字用 `<br>` 斷成兩三行。
 - 膠帶：卡片最上面放一個 `display:block;width:70px;height:18px;margin:-20px auto 4px;background:rgba(255,220,120,.6);transform:rotate(-3deg)` 的 span，負的上邊距讓它壓在卡片邊緣，數字照卡片的上內距加 9px 調。兩條膠帶時用 `display:flex;justify-content:space-between` 排在卡片上方，再給卡片負的上邊距。
 - 圖釘：紙條 `position:relative`，裡面放 `position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#c8322b`。

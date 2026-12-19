@@ -2,18 +2,18 @@
 > 高度、`<style>` 無效、字數上限是官方規則（超過 300px 改成摺疊是 2026-12 的改動）；標籤、屬性、CSS 變數與模板語法來自早期官方說明，工具報錯時以報錯為準；兩種版型與內層捲動是實測做法。
 
 ## 規格
-**能用的東西**
+### 能用的東西
 - 上限 10,240 字。只能用 inline style 和官方 CSS 變數，可以用 emoji；`img` 放圖庫網址可以顯示（實測），適合做角色的小頭像。
 - 不能用 `<script>`、外部 CSS／JS；style 裡不能用 `expression()`、`url()`、`@import`。
 - 允許的標籤：h1～h6、p、br、hr、strong、em、b、i、u、s、del、mark、small、sub、sup、ul、ol、li、dl、dt、dd、a、img、figure、figcaption、blockquote、pre、code、table 系列、div、span、section、article、details、summary、video、source（影片放不了，見 `visual-styles.md`）。
 - 允許的屬性：href、target、rel、src、alt、width、height、class、id、style、colspan、rowspan、scope、controls、autoplay、loop、muted、playsinline、open、loading。
 - 沒有 input、label、button，`details` 也沒有 `name`，所以按鈕式的面板只能用各自獨立的 `details` 展開，做不出點一個、關掉其他的互斥效果。
 
-**顏色**
+### 顏色
 - 要跟著深色、淺色模式變時，文字、背景、邊框用 CSS 變數：--background、--foreground、--surface、--surface-elevated、--text-secondary、--text-label、--border-subtle、--border、--color-primary、--color-negative 等，寫死的顏色只用在裝飾。半透明用 `color-mix(in srgb, var(--foreground) N%, transparent)`。
 - 要固定的深色面板（終端機、霓虹、哥德）時，底色和文字色一起寫死，兩種模式看起來就都一樣；外層再加 `color-scheme:dark;scrollbar-width:thin`，捲軸才不會是亮白色。
 
-**模板語法**
+### 模板語法
 - 取值：`{{變數名}}`、`{{變數名:numeric}}`（取出 0～100 的數字，用在 `width:N%`）、`{{user}}`、`{{charN}}`、`{{#each variables}}…{{/each}}`（內有 name、value、numericValue）。
 - 條件：`{{#range 變數 min max}}`（min ≤ 值 < max）、`gt`、`gte`、`lt`、`lte`、`eq`、`neq`，比較的全是數字。
 - 數學：`{{math 變數 + 值}}`，由左到右計算，可以接 `| round`、`| floor`、`| ceil`。
